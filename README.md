@@ -46,7 +46,7 @@ Powered by a dedicated backend service using **Groq LLM** for fast, structured r
 ### Real-Time Resume Builder
 A production-grade WYSIWYG resume editor with:
 
-- **4 ATS-optimized templates** — Professional, Elegant, Modern, Executive
+- **7 ATS-optimized templates** — Professional, Elegant, Modern, Executive, Classic, Compact, Impact
 - **Live side-by-side preview** with real-time rendering
 - **Intelligent page-breaking algorithm** — handles both single-column and two-column layouts, measuring DOM sections to break pages accurately at A4 boundaries
 - **Delta-based autosave** — only changed sections are sent to the backend (MongoDB `$set` with dot-notation), reducing payload size and preventing data loss
@@ -77,48 +77,6 @@ Peer-to-peer mock interview request feed, session management, and structured fee
 
 ---
 
-## Tech Stack
-
-**Frontend**
-- React 18 with React Router 6, CSS Modules, custom Context API
-- Clerk for SSO authentication (Google, GitHub)
-- Firebase for backend auth token management and file storage
-- html2canvas + jsPDF (client-side), Puppeteer (server-side) for PDF generation
-- React Quill, @dnd-kit, PostHog analytics, DOMPurify
-
-**Backend**
-- Node.js + Express microservices (Main API, ATS Scoring Service, Interview Service)
-- MongoDB + Mongoose with UUID primary keys and delta-based updates
-- Firebase Admin SDK + JWT for multi-layer authentication
-- Puppeteer browser pool with singleton Chromium and FIFO queue
-
-**Infrastructure**
-- Vercel deployment with react-snap pre-rendering
-- Firebase Storage for resume and asset management
-- Environment-based feature flags for staged rollouts
-
----
-
-## AI Integration
-
-AI is not a bolt-on feature in TalentTapped — it's the core value proposition.
-
-**Current LLM Integration:**
-
-1. **Resume Parsing** — Groq LLM extracts structured data (personal info, skills, experience, education, certifications) from raw PDF uploads, mapping output to the canonical resume schema.
-
-2. **ATS Analysis** — LLM analyzes the parsed resume against a target job description, generating structured JSON output covering scores, keywords, risk flags, grammar issues, and recruiter tone. The backend exposes a prompt management system so analysis prompts can be tuned without code changes.
-
-3. **Async Processing Pipeline** — Resume analysis runs asynchronously with 4-second polling, status tracking (pending → processing → completed/failed), active-analysis deduplication, and IndexedDB persistence for OAuth redirect recovery.
-
-4. **Content Rewriting** *(in progress)* — LLM-assisted bullet point and summary rewriting directly inside the resume editor.
-
-**Why this matters for Claude Code:**
-
-The ATS analysis pipeline is the most complex and highest-leverage part of the product. The quality of the LLM output — how structured, how specific, how actionable — directly determines whether a user improves their resume or churns. Claude's superior instruction-following and structured output capabilities would meaningfully improve analysis quality over the current setup.
-
----
-
 ## Vision
 
 TalentTapped's roadmap is built around making AI the co-pilot for every stage of the job search:
@@ -132,17 +90,21 @@ The platform already has the infrastructure — auth, resume schema, job data, u
 
 ---
 
-## Why Claude Code
+## Why This Project Deserves Support
 
-Building the next generation of AI features on TalentTapped requires writing and iterating on complex, interconnected code across a React frontend, multiple Node.js microservices, and LLM prompt pipelines simultaneously.
+TalentTapped is solving a real, measurable problem for a large and underserved audience — tech job seekers and students who are qualified but invisible to recruiters because of fixable resume issues.
 
-Claude Code would accelerate this in three specific ways:
+The platform is already live and in use, with real users running ATS checks, building resumes, and applying to jobs. This isn't a prototype — it's a production system with auth, async processing pipelines, PDF generation infrastructure, and a credit-based subscription model.
 
-1. **Codebase-aware feature development** — The resume builder alone spans 20+ files with a 738-line core hook, a custom page-breaking algorithm, and a Puppeteer PDF pipeline. Claude Code can hold this context and make changes that are consistent across the entire system.
+The next phase of development is entirely AI-driven:
 
-2. **LLM prompt engineering at scale** — Iterating on the ATS analysis prompts, structured output schemas, and fallback handling requires tight feedback loops between the prompt, the parsing logic, and the UI that renders results. Claude Code makes this iteration fast.
+1. **In-editor LLM rewriting** — Users get feedback on weak bullet points and can rewrite them with AI assistance directly inside the resume editor, without leaving the flow.
 
-3. **Shipping the rewrite feature** — The highest-impact next feature is in-editor LLM rewriting. It requires changes to the resume schema, the editor state machine, the backend API, and the prompt layer simultaneously. That's exactly the kind of multi-file, context-heavy work Claude Code is built for.
+2. **Job-description-aware resume tailoring** — One-click resume customization for a specific JD, using LLM diff and rewrite to surface the most relevant experience.
+
+3. **Career gap analysis** — LLM-powered comparison between a user's current profile and their target role, with a structured action plan.
+
+The infrastructure is in place. The user base is growing. Access to better AI tooling directly translates to faster iteration on features that have real impact on people's careers.
 
 ---
 
